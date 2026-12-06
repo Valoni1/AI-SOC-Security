@@ -31,6 +31,7 @@ In CICIDS2017 every attack type occurs on only one day, so each time-ordered tes
 |---|---|---|
 | `03_data_and_splits.ipynb` | Builds all splits, checks the random split matches CW1, counts test flows identical to training flows | `data/03_splits.parquet`, `outputs/03_*` |
 | `04_xgboost_chronological.ipynb` | Retrains XGBoost (CW1 settings) on each split | `models/04_xgb_*.json`, `data/04_xgb_test_scores.parquet`, `outputs/04_*` |
+| `04b_feature_reliance.ipynb` | Tests XGBoost's reliance on the initial TCP window size features by retraining without them (all four experiments) | `outputs/04b_*` |
 | `05_autoencoder.ipynb` | Trains the autoencoder and an Isolation Forest on benign Monday traffic; sets thresholds; compares day by day | `models/05_*`, `data/05_anomaly_scores.parquet`, `outputs/05_*` |
 | `05b_held_out_family.ipynb` | E3: each attack family held out of XGBoost training in turn | `outputs/05b_*` |
 | `06_hybrid_triage.ipynb` | Priority tiers, capacity-limited daily queues, threshold sensitivity, per-alert explanations | `data/06_alert_queue.parquet`, `outputs/06_*` |
@@ -53,7 +54,7 @@ pip install -r requirements.txt -r cw2/requirements.txt
 
 ```zsh
 cd cw2
-for nb in 03_data_and_splits 04_xgboost_chronological 05_autoencoder 05b_held_out_family 06_hybrid_triage; do
+for nb in 03_data_and_splits 04_xgboost_chronological 04b_feature_reliance 05_autoencoder 05b_held_out_family 06_hybrid_triage; do
   jupyter nbconvert --to notebook --execute --inplace "$nb.ipynb" --ExecutePreprocessor.timeout=-1
 done
 cd ..
@@ -89,4 +90,4 @@ Python 3.13.13, pandas 3.0.6, NumPy 2.5.4, scikit-learn 1.9.1, XGBoost 3.4.1, Py
 
 ## Limitations
 
-This is an academic prototype, not a production system. It uses a public lab dataset (CICIDS2017) in place of TeleComNet traffic, scores individual flows rather than hosts or sessions, and was run with a single random seed. These points are discussed in the technical documentation.
+This is an academic prototype, not a production system. It uses a public lab dataset (CICIDS2017) in place of TeleComNet traffic, scores individual flows rather than hosts or sessions, and was run with a single random seed. Notebook 04b shows that the XGBoost models rely on the initial TCP window size, which in CICIDS2017 largely identifies the lab's attacking machines; the dashboard still uses the 62-feature models. These points are discussed in the technical documentation.
