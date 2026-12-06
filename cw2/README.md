@@ -35,6 +35,7 @@ In CICIDS2017 every attack type occurs on only one day, so each time-ordered tes
 | `05_autoencoder.ipynb` | Trains the autoencoder and an Isolation Forest on benign Monday traffic; sets thresholds; compares day by day | `models/05_*`, `data/05_anomaly_scores.parquet`, `outputs/05_*` |
 | `05b_held_out_family.ipynb` | E3: each attack family held out of XGBoost training in turn | `outputs/05b_*` |
 | `06_hybrid_triage.ipynb` | Priority tiers, capacity-limited daily queues, threshold sensitivity, per-alert explanations | `data/06_alert_queue.parquet`, `outputs/06_*` |
+| `06b_score_fusion.ipynb` | Puts both scores on one scale, chooses a combining rule on Wednesday and Thursday, tests it once on Friday | `outputs/06b_*` |
 | `app/triage_dashboard.py` | Streamlit analyst dashboard | (reads the saved models and scores) |
 
 `data/` and `models/` are not pushed to GitHub (see `.gitignore`); running the notebooks recreates them.
@@ -54,7 +55,7 @@ pip install -r requirements.txt -r cw2/requirements.txt
 
 ```zsh
 cd cw2
-for nb in 03_data_and_splits 04_xgboost_chronological 04b_feature_reliance 05_autoencoder 05b_held_out_family 06_hybrid_triage; do
+for nb in 03_data_and_splits 04_xgboost_chronological 04b_feature_reliance 05_autoencoder 05b_held_out_family 06_hybrid_triage 06b_score_fusion; do
   jupyter nbconvert --to notebook --execute --inplace "$nb.ipynb" --ExecutePreprocessor.timeout=-1
 done
 cd ..
