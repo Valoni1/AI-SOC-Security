@@ -170,11 +170,8 @@ tab_queue, tab_detail, tab_about = st.tabs(["Alert queue", "Alert details", "Abo
 
 with tab_queue:
     q = pd.DataFrame({"Rank": np.arange(1, len(rows) + 1), "Tier": [f"P{t}" for t in tier[top]],
-                      "XGBoost score": np.round(xgb_p[top], 4), "Autoencoder error": np.round(ae[top], 4),
-                      # Display only: each score divided by its own alarm line (1.0 = on the line).
-                      # The raw scores sit on different scales and are never compared directly.
-                      "XGBoost × alarm line": np.round(xgb_p[top] / 0.5, 2),
-                      "Autoencoder × alarm line": np.round(ae[top] / thr, 2)})
+                      "XGBoost score (0 to 1, alarm 0.5)": np.round(xgb_p[top], 4),
+                      f"Autoencoder error (0 and up, alarm {thr:.3f})": np.round(ae[top], 4)})
     pfe = ae_feature_errors(rows)
     q["Most unusual feature (autoencoder)"] = FEAT[np.argmax(pfe, axis=1)]
     if evaluation:
@@ -192,10 +189,11 @@ with tab_detail:
     flow = idx[k]
     a, b, c3 = st.columns(3)
     a.metric("Tier", f"P{tier[k]}")
-    b.metric("XGBoost score (probability)", f"{xgb_p[k]:.4f}", f"{xgb_p[k] / 0.5:.2f}× its alarm line (0.5)", delta_color="off")
-    c3.metric("Autoencoder rebuild error", f"{ae[k]:.4f}", f"{ae[k] / thr:.2f}× its alarm line ({thr:.3f})", delta_color="off")
-    st.caption("The two scores use different scales: XGBoost gives a probability (0 to 1), the autoencoder an "
-               "unbounded rebuild error. Each is judged only against its own alarm line; 1.00× means exactly on it.")
+    b.metric("XGBoost score (0 to 1)", f"{xgb_p[k]:.4f}", "above alarm 0.5" if xgb_p[k] >= 0.5 else "below alarm 0.5", delta_color="off")
+    c3.metric("Autoencoder error (0 and up)", f"{ae[k]:.4f}",
+              f"{'above' if ae[k] >= thr else 'below'} alarm {thr:.3f}", delta_color="off")
+    st.caption("The two scores use different scales and are never compared with each other: "
+               "each is only checked against its own alarm level.")
     if evaluation:
         st.info(f"True label: **{META['Label'].to_numpy()[flow]}**")
 
