@@ -1,0 +1,15 @@
+rule,test_day,capacity,real_attacks_in_queue,precision,attack_types_in_queue,types,chosen_on_wed_thu
+A. XGBoost only,Friday,1000,879,0.879,2,"PortScan 620, DDoS 259",False
+B. Autoencoder only,Friday,1000,2,0.002,1,PortScan 2,False
+C. Hybrid tiers,Friday,1000,257,0.257,2,"PortScan 225, DDoS 32",True
+D. Most unusual to either,Friday,1000,786,0.786,2,"PortScan 606, DDoS 180",False
+E. Unusual to both,Friday,1000,979,0.979,2,"DDoS 975, PortScan 4",False
+F. Split queue (XGBoost 10%),Friday,1000,75,0.075,2,"PortScan 69, DDoS 6",False
+F. Split queue (XGBoost 20%),Friday,1000,125,0.125,2,"PortScan 99, DDoS 26",False
+F. Split queue (XGBoost 30%),Friday,1000,214,0.214,2,"PortScan 183, DDoS 31",False
+F. Split queue (XGBoost 40%),Friday,1000,304,0.304,2,"PortScan 270, DDoS 34",False
+F. Split queue (XGBoost 50%),Friday,1000,400,0.4,2,"PortScan 364, DDoS 36",False
+F. Split queue (XGBoost 60%),Friday,1000,497,0.497,2,"PortScan 447, DDoS 50",False
+F. Split queue (XGBoost 70%),Friday,1000,593,0.593,2,"PortScan 525, DDoS 68",False
+F. Split queue (XGBoost 80%),Friday,1000,690,0.69,2,"PortScan 582, DDoS 108",False
+F. Split queue (XGBoost 90%),Friday,1000,785,0.785,2,"PortScan 604, DDoS 181",False

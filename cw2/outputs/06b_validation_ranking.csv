@@ -1,0 +1,15 @@
+rule,Wednesday,Thursday,worse_day,total
+C. Hybrid tiers,963,907,907,1870
+D. Most unusual to either,998,861,861,1859
+F. Split queue (XGBoost 70%),588,612,588,1200
+F. Split queue (XGBoost 80%),528,710,528,1238
+F. Split queue (XGBoost 60%),633,514,514,1147
+A. XGBoost only,461,908,461,1369
+F. Split queue (XGBoost 90%),461,809,461,1270
+F. Split queue (XGBoost 50%),633,417,417,1050
+E. Unusual to both,988,367,367,1355
+F. Split queue (XGBoost 40%),708,322,322,1030
+F. Split queue (XGBoost 30%),806,232,232,1038
+F. Split queue (XGBoost 20%),904,137,137,1041
+F. Split queue (XGBoost 10%),998,86,86,1084
+B. Autoencoder only,968,11,11,979

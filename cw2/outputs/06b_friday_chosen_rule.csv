@@ -1,0 +1,4 @@
+rule,test_day,capacity,real_attacks_in_queue,precision,attack_types_in_queue,types
+C. Hybrid tiers,Friday,500,257,0.514,2,"PortScan 225, DDoS 32"
+C. Hybrid tiers,Friday,1000,257,0.257,2,"PortScan 225, DDoS 32"
+C. Hybrid tiers,Friday,5000,1403,0.2806,2,"DDoS 1177, PortScan 226"

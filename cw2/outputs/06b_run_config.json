@@ -1,0 +1,47 @@
+{
+  "notebook": "06b_score_fusion",
+  "data_fingerprint": "cb8a0f0b8bd9cf88",
+  "main_capacity": 1000,
+  "capacities": [
+    500,
+    1000,
+    5000
+  ],
+  "split_shares": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "validation_days": [
+    "Wednesday",
+    "Thursday"
+  ],
+  "final_test_day": "Friday",
+  "selection_criterion": "maximin real attacks in top 1,000 over validation days; tie -> higher total",
+  "chosen_rule": "C. Hybrid tiers",
+  "reference_sizes": {
+    "Wednesday": {
+      "ae": 495808,
+      "xgb": 133480
+    },
+    "Thursday": {
+      "ae": 888627,
+      "xgb": 192404
+    },
+    "Friday": {
+      "ae": 1282732,
+      "xgb": 251519
+    }
+  },
+  "python": "3.13.13",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "xgboost": "3.4.1",
+  "matplotlib": "3.11.2"
+}
