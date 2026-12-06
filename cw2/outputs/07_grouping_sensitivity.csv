@@ -1,0 +1,4 @@
+rounding_step,groups_in_afternoon,attack_alerts,benign_alerts,real_attacks_found,mixed_groups,largest_alert
+0.5,86139,520,480,1452,1,1575
+0.25,137990,287,713,534,2,163
+1.0,38347,631,369,11970,3,6556

@@ -1,0 +1,22 @@
+setup,capacity,alerts_reviewed,attack_alerts,benign_alerts,real_attacks_found,flows_covered,mixed_groups,largest_alert,attack_types
+Tier rule (today),500,500,257,243,257,500,0,1,"PortScan 225, DDoS 32"
+Tier rule (today),1000,1000,257,743,257,1000,0,1,"PortScan 225, DDoS 32"
+Tier rule (today),5000,5000,1594,3406,1594,5000,0,1,"DDoS 1,368, PortScan 226"
+Fix 1: recalibrated,500,500,257,243,257,500,0,1,"PortScan 225, DDoS 32"
+Fix 1: recalibrated,1000,1000,257,743,257,1000,0,1,"PortScan 225, DDoS 32"
+Fix 1: recalibrated,5000,5000,1594,3406,1594,5000,0,1,"DDoS 1,368, PortScan 226"
+Fix 2: grouped,500,500,94,406,484,5946,1,1575,"PortScan 410, DDoS 74"
+Fix 2: grouped,1000,1000,520,480,1452,7337,1,1575,"DDoS 1,042, PortScan 410"
+Fix 2: grouped,5000,5000,3567,1433,9061,22202,2,1575,"DDoS 8,651, PortScan 410"
+Both fixes,500,500,94,406,484,5946,1,1575,"PortScan 410, DDoS 74"
+Both fixes,1000,1000,520,480,1452,7337,1,1575,"DDoS 1,042, PortScan 410"
+Both fixes,5000,5000,3567,1433,9061,22202,2,1575,"DDoS 8,651, PortScan 410"
+XGBoost only (reference),500,500,453,47,453,500,0,1,"PortScan 408, DDoS 45"
+XGBoost only (reference),1000,1000,947,53,947,1000,0,1,"PortScan 631, DDoS 316"
+XGBoost only (reference),5000,5000,4935,65,4935,5000,0,1,"DDoS 4,278, PortScan 657"
+"XGBoost only, grouped (reference)",500,500,484,16,3512,6118,1,1575,"DDoS 2,855, PortScan 657"
+"XGBoost only, grouped (reference)",1000,1000,981,19,9170,11780,1,1575,"DDoS 8,497, PortScan 673"
+"XGBoost only, grouped (reference)",5000,5000,4972,28,43939,46715,1,1575,"DDoS 43,227, PortScan 712"
+Autoencoder only (reference),500,500,2,498,2,500,0,1,PortScan 2
+Autoencoder only (reference),1000,1000,2,998,2,1000,0,1,PortScan 2
+Autoencoder only (reference),5000,5000,1621,3379,1621,5000,0,1,"DDoS 1,618, PortScan 3"

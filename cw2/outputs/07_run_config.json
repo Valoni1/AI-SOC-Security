@@ -1,0 +1,30 @@
+{
+  "notebook": "07_recalibration_and_grouping",
+  "data_fingerprint": "cb8a0f0b8bd9cf88",
+  "target_fpr": 0.01,
+  "main_capacity": 1000,
+  "capacities": [
+    500,
+    1000,
+    5000
+  ],
+  "group_step": 0.5,
+  "check_steps": [
+    0.25,
+    1.0
+  ],
+  "calibration": "Friday morning flows with XGBoost (E1) score < 0.5; no labels",
+  "test": "Friday afternoon (PortScan and DDoS files)",
+  "thresholds": {
+    "original": 0.3436327874660492,
+    "recalibrated": 0.22791804373264313,
+    "recalibrated_with_labels_check": 0.22914208471775055,
+    "thursday_original": 0.3689005374908447,
+    "thursday_recalibrated": 0.22595584392547607
+  },
+  "python": "3.13.13",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scikit_learn": "1.9.1",
+  "matplotlib": "3.11.2"
+}
