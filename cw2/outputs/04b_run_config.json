@@ -1,0 +1,33 @@
+{
+  "notebook": "04b_feature_reliance",
+  "data_fingerprint": "cb8a0f0b8bd9cf88",
+  "threshold": 0.5,
+  "xgb_params": {
+    "n_estimators": 1000,
+    "learning_rate": 0.1,
+    "max_depth": 8,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist",
+    "eval_metric": "aucpr",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "early_stopping_rounds": 30,
+  "feature_sets": {
+    "All 62 features": 62,
+    "No Init_Win forward": 61,
+    "No Init_Win (both)": 60
+  },
+  "removed": [
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward"
+  ],
+  "versions": {
+    "python": "3.13.13",
+    "xgboost": "3.4.1",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  }
+}

@@ -1,0 +1,91 @@
+Label,test_flows,flagged_pct,feature_set,experiment
+BENIGN,310731,0.08206455101035944,All 62 features,random
+Bot,292,91.43835616438356,All 62 features,random
+DDoS,19202,99.98437662743464,All 62 features,random
+DoS GoldenEye,1542,100.0,All 62 features,random
+DoS Hulk,25904,99.98069796170476,All 62 features,random
+DoS Slowhttptest,784,100.0,All 62 features,random
+DoS slowloris,806,99.75186104218362,All 62 features,random
+FTP-Patator,890,100.0,All 62 features,random
+Heartbleed,2,100.0,All 62 features,random
+Infiltration,6,50.0,All 62 features,random
+PortScan,13519,99.99260300318072,All 62 features,random
+SSH-Patator,483,100.0,All 62 features,random
+Web Attack - Brute Force,220,99.0909090909091,All 62 features,random
+Web Attack - Sql Injection,3,100.0,All 62 features,random
+Web Attack - XSS,98,97.95918367346938,All 62 features,random
+BENIGN,394744,0.02330624404677462,All 62 features,E1
+Bot,1948,0.0,All 62 features,E1
+DDoS,128011,0.024997851747115482,All 62 features,E1
+PortScan,90130,0.24742039276600467,All 62 features,E1
+BENIGN,392819,0.009164526155812218,All 62 features,E2_Wednesday
+DoS GoldenEye,10282,0.0,All 62 features,E2_Wednesday
+DoS Hulk,172697,0.0,All 62 features,E2_Wednesday
+DoS Slowhttptest,5228,1.970160673297628,All 62 features,E2_Wednesday
+DoS slowloris,5372,0.0,All 62 features,E2_Wednesday
+Heartbleed,11,0.0,All 62 features,E2_Wednesday
+BENIGN,394105,0.03603100696514888,All 62 features,E2_Thursday
+Infiltration,36,0.0,All 62 features,E2_Thursday
+Web Attack - Brute Force,1470,81.7687074829932,All 62 features,E2_Thursday
+Web Attack - Sql Injection,21,38.095238095238095,All 62 features,E2_Thursday
+Web Attack - XSS,652,87.57668711656443,All 62 features,E2_Thursday
+BENIGN,310731,0.15029076596799162,No Init_Win forward,random
+Bot,292,60.273972602739725,No Init_Win forward,random
+DDoS,19202,99.97396104572441,No Init_Win forward,random
+DoS GoldenEye,1542,99.87029831387808,No Init_Win forward,random
+DoS Hulk,25904,99.63326127239036,No Init_Win forward,random
+DoS Slowhttptest,784,99.74489795918367,No Init_Win forward,random
+DoS slowloris,806,99.75186104218362,No Init_Win forward,random
+FTP-Patator,890,99.5505617977528,No Init_Win forward,random
+Heartbleed,2,100.0,No Init_Win forward,random
+Infiltration,6,50.0,No Init_Win forward,random
+PortScan,13519,99.98520600636141,No Init_Win forward,random
+SSH-Patator,483,98.13664596273291,No Init_Win forward,random
+Web Attack - Brute Force,220,95.45454545454545,No Init_Win forward,random
+Web Attack - Sql Injection,3,100.0,No Init_Win forward,random
+Web Attack - XSS,98,97.95918367346938,No Init_Win forward,random
+BENIGN,394744,0.16795695438056057,No Init_Win forward,E1
+Bot,1948,0.0,No Init_Win forward,E1
+DDoS,128011,0.4960511206068228,No Init_Win forward,E1
+PortScan,90130,0.20414956174414733,No Init_Win forward,E1
+BENIGN,392819,0.0725524987335134,No Init_Win forward,E2_Wednesday
+DoS GoldenEye,10282,0.0,No Init_Win forward,E2_Wednesday
+DoS Hulk,172697,0.0011580977087036833,No Init_Win forward,E2_Wednesday
+DoS Slowhttptest,5228,1.9510328997704667,No Init_Win forward,E2_Wednesday
+DoS slowloris,5372,0.0,No Init_Win forward,E2_Wednesday
+Heartbleed,11,0.0,No Init_Win forward,E2_Wednesday
+BENIGN,394105,0.17178163179863234,No Init_Win forward,E2_Thursday
+Infiltration,36,0.0,No Init_Win forward,E2_Thursday
+Web Attack - Brute Force,1470,74.76190476190476,No Init_Win forward,E2_Thursday
+Web Attack - Sql Injection,21,42.857142857142854,No Init_Win forward,E2_Thursday
+Web Attack - XSS,652,80.98159509202453,No Init_Win forward,E2_Thursday
+BENIGN,310731,0.14707254828131086,No Init_Win (both),random
+Bot,292,59.589041095890416,No Init_Win (both),random
+DDoS,19202,99.92188313717321,No Init_Win (both),random
+DoS GoldenEye,1542,99.74059662775616,No Init_Win (both),random
+DoS Hulk,25904,99.59465719579987,No Init_Win (both),random
+DoS Slowhttptest,784,99.61734693877551,No Init_Win (both),random
+DoS slowloris,806,99.62779156327544,No Init_Win (both),random
+FTP-Patator,890,99.5505617977528,No Init_Win (both),random
+Heartbleed,2,100.0,No Init_Win (both),random
+Infiltration,6,50.0,No Init_Win (both),random
+PortScan,13519,99.98520600636141,No Init_Win (both),random
+SSH-Patator,483,92.33954451345755,No Init_Win (both),random
+Web Attack - Brute Force,220,92.72727272727272,No Init_Win (both),random
+Web Attack - Sql Injection,3,66.66666666666666,No Init_Win (both),random
+Web Attack - XSS,98,97.95918367346938,No Init_Win (both),random
+BENIGN,394744,0.16669031068236628,No Init_Win (both),E1
+Bot,1948,0.0,No Init_Win (both),E1
+DDoS,128011,58.25124403371586,No Init_Win (both),E1
+PortScan,90130,0.6867857539110174,No Init_Win (both),E1
+BENIGN,392819,0.18252681260326004,No Init_Win (both),E2_Wednesday
+DoS GoldenEye,10282,0.0,No Init_Win (both),E2_Wednesday
+DoS Hulk,172697,0.0,No Init_Win (both),E2_Wednesday
+DoS Slowhttptest,5228,1.970160673297628,No Init_Win (both),E2_Wednesday
+DoS slowloris,5372,0.0,No Init_Win (both),E2_Wednesday
+Heartbleed,11,0.0,No Init_Win (both),E2_Wednesday
+BENIGN,394105,0.23369406630212758,No Init_Win (both),E2_Thursday
+Infiltration,36,0.0,No Init_Win (both),E2_Thursday
+Web Attack - Brute Force,1470,26.122448979591837,No Init_Win (both),E2_Thursday
+Web Attack - Sql Injection,21,4.761904761904762,No Init_Win (both),E2_Thursday
+Web Attack - XSS,652,21.932515337423315,No Init_Win (both),E2_Thursday
