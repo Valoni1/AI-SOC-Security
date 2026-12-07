@@ -1,0 +1,31 @@
+Label,flows,flagged_share,autoencoder,test_day
+BENIGN,392819,0.012028440579503537,Monday only,Wednesday
+DoS GoldenEye,10282,0.2627893405952149,Monday only,Wednesday
+DoS Hulk,172697,0.8177385826042143,Monday only,Wednesday
+DoS Slowhttptest,5228,0.9095256312165264,Monday only,Wednesday
+DoS slowloris,5372,0.5653387937453462,Monday only,Wednesday
+Heartbleed,11,0.9090909090909091,Monday only,Wednesday
+BENIGN,392819,0.02148572243195976,All earlier days,Wednesday
+DoS GoldenEye,10282,0.2664851196265318,All earlier days,Wednesday
+DoS Hulk,172697,0.8224867832098994,All earlier days,Wednesday
+DoS Slowhttptest,5228,0.8576893649579189,All earlier days,Wednesday
+DoS slowloris,5372,0.9378257632166791,All earlier days,Wednesday
+Heartbleed,11,1.0,All earlier days,Wednesday
+BENIGN,394105,0.00495045736542292,Monday only,Thursday
+Infiltration,36,0.3888888888888889,Monday only,Thursday
+Web Attack - Brute Force,1470,0.0,Monday only,Thursday
+Web Attack - Sql Injection,21,0.0,Monday only,Thursday
+Web Attack - XSS,652,0.0,Monday only,Thursday
+BENIGN,394105,0.10451529414749876,All earlier days,Thursday
+Infiltration,36,0.6111111111111112,All earlier days,Thursday
+Web Attack - Brute Force,1470,0.0,All earlier days,Thursday
+Web Attack - Sql Injection,21,0.0,All earlier days,Thursday
+Web Attack - XSS,652,0.0,All earlier days,Thursday
+BENIGN,394744,0.06709411669335062,Monday only,Friday
+Bot,1948,0.0,Monday only,Friday
+DDoS,128011,0.18483567818390606,Monday only,Friday
+PortScan,90130,0.0028625318983690226,Monday only,Friday
+BENIGN,394744,0.08493859311351154,All earlier days,Friday
+Bot,1948,0.005646817248459959,All earlier days,Friday
+DDoS,128011,0.3647655279624407,All earlier days,Friday
+PortScan,90130,0.008798402307777654,All earlier days,Friday

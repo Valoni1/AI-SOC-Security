@@ -1,0 +1,4 @@
+test_day,trained_on_days,training_flows,held_out_flows,best_epoch,best_val_loss,threshold,fit_time_s
+Wednesday,"Monday, Tuesday",711812,178056,49,0.021335681900382042,0.2069024294614792,21.2
+Thursday,"Monday, Tuesday, Wednesday",1026418,256269,50,0.02261856198310852,0.21440242230892181,31.9
+Friday,"Monday, Tuesday, Wednesday, Thursday",1341871,334921,42,0.022923793643712997,0.21920359134674072,35.6

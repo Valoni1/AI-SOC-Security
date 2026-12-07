@@ -1,0 +1,59 @@
+{
+  "notebook": "08_autoencoder_all_earlier_days",
+  "data_fingerprint": "cb8a0f0b8bd9cf88",
+  "target_fpr": 0.01,
+  "holdout_share": 0.2,
+  "layers": [
+    62,
+    32,
+    16,
+    8,
+    16,
+    32,
+    62
+  ],
+  "learning_rate": 0.001,
+  "batch_size": 1024,
+  "max_epochs": 50,
+  "patience": 3,
+  "decision_rule": "adopt only if, on both Wednesday and Thursday, the 1,000-alert tier queue holds at least as many attacks and the false alarm rate is not higher",
+  "decision": "keep Monday-only",
+  "training": [
+    {
+      "test_day": "Wednesday",
+      "trained_on_days": "Monday, Tuesday",
+      "training_flows": 711812,
+      "held_out_flows": 178056,
+      "best_epoch": 49,
+      "best_val_loss": 0.021335681900382042,
+      "threshold": 0.2069024294614792,
+      "fit_time_s": 21.2
+    },
+    {
+      "test_day": "Thursday",
+      "trained_on_days": "Monday, Tuesday, Wednesday",
+      "training_flows": 1026418,
+      "held_out_flows": 256269,
+      "best_epoch": 50,
+      "best_val_loss": 0.02261856198310852,
+      "threshold": 0.21440242230892181,
+      "fit_time_s": 31.9
+    },
+    {
+      "test_day": "Friday",
+      "trained_on_days": "Monday, Tuesday, Wednesday, Thursday",
+      "training_flows": 1341871,
+      "held_out_flows": 334921,
+      "best_epoch": 42,
+      "best_val_loss": 0.022923793643712997,
+      "threshold": 0.21920359134674072,
+      "fit_time_s": 35.6
+    }
+  ],
+  "python": "3.13.13",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scikit_learn": "1.9.1",
+  "matplotlib": "3.11.2"
+}
