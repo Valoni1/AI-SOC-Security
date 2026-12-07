@@ -10,6 +10,11 @@ What it does
 - Ranks the day's flows into a queue capped at the analyst team's daily capacity, using one of three strategies.
 - Explains any alert: XGBoost SHAP values (TreeSHAP) and the autoencoder's worst-rebuilt features, each shown
   next to the normal (benign Monday median) value.
+- Gives every alert a plain-language reason ("why flagged"), built from the same SHAP values and autoencoder
+  errors, so an analyst can read the queue like an incident list.
+- Human in the loop: the dashboard never acts. The analyst records a decision for each alert (escalate, or close
+  as false alarm or as benign but unusual, as in common SOC tools), and the decisions can be downloaded as an
+  audit log. Decisions are kept for the session only.
 - Evaluation mode reveals the true labels, so the queue's real attacks can be counted. An analyst would not
   have these labels; they are hidden by default.
 
@@ -35,6 +40,7 @@ MODELS = os.path.join(CW2, "models")
 DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 TEST_DAYS = {"Friday": "E1", "Wednesday": "E2_Wednesday", "Thursday": "E2_Thursday"}
 STRATEGIES = ["Hybrid tiers", "XGBoost score", "Autoencoder error"]
+DECISIONS = ["Not reviewed", "Escalate: open an incident", "Close: false alarm", "Close: benign but unusual"]
 
 st.set_page_config(page_title="TeleComNet alert triage", layout="wide")
 
@@ -112,6 +118,36 @@ def ae_threshold(day, target):
     return float(np.quantile(errs, 1 - target)), len(cal)
 
 
+def xgb_contribs(day, rows):
+    # TreeSHAP contributions (log-odds) for each flow; last column is the bias term
+    return XGB_MODELS[day].get_booster().predict(xgb.DMatrix(X[rows]), pred_contribs=True)[:, :-1]
+
+
+def compare(i, value):
+    m = NORMAL_MEDIAN[i]
+    return "higher than normal" if value > m else ("lower than normal" if value < m else "same as normal")
+
+
+@st.cache_data(show_spinner=False)
+def why_flagged(day, rows, tiers):
+    # One plain-language reason per alert, from the feature that most raised XGBoost's score
+    # and the feature the autoencoder rebuilt worst. No labels are used.
+    shap = xgb_contribs(day, rows)
+    fe = ae_feature_errors(rows)
+    out = []
+    for n, (flow, t) in enumerate(zip(rows, tiers)):
+        i_x, i_a = int(np.argmax(shap[n])), int(np.argmax(fe[n]))
+        known = f"looks like a known attack ({FEAT[i_x]} {compare(i_x, X[flow, i_x])})"
+        odd = f"unusual traffic ({FEAT[i_a]} {compare(i_a, X[flow, i_a])})"
+        out.append({1: f"Both models: {known}; {odd}", 2: f"XGBoost: {known}", 3: f"Autoencoder: {odd}"}
+                   .get(t, f"Below both alarms; closest: {odd}"))
+    return out
+
+
+def save_decision(key):
+    st.session_state.decisions[key] = st.session_state[f"dec_{key[0]}_{key[1]}"]
+
+
 def rank(strategy, xgb_p, ae, thr):
     xf, af = xgb_p >= 0.5, ae >= thr
     tier = np.where(xf & af, 1, np.where(xf, 2, np.where(af, 3, 4)))
@@ -146,6 +182,8 @@ order, tier = rank(strategy, xgb_p, ae, thr)
 top = order[:capacity]
 rows = idx[top]
 y = META["is_attack"].to_numpy()
+if "decisions" not in st.session_state:
+    st.session_state.decisions = {}
 
 st.title("TeleComNet SOC: hybrid alert triage")
 st.caption(f"{day}: {len(idx):,} flows scored live with XGBoost and the autoencoder. "
@@ -172,8 +210,8 @@ with tab_queue:
     q = pd.DataFrame({"Rank": np.arange(1, len(rows) + 1), "Tier": [f"P{t}" for t in tier[top]],
                       "XGBoost score (0 to 1, alarm 0.5)": np.round(xgb_p[top], 4),
                       f"Autoencoder error (0 and up, alarm {thr:.3f})": np.round(ae[top], 4)})
-    pfe = ae_feature_errors(rows)
-    q["Most unusual feature (autoencoder)"] = FEAT[np.argmax(pfe, axis=1)]
+    q["Why flagged"] = why_flagged(day, rows, tier[top])
+    q["Analyst decision"] = [st.session_state.decisions.get((day, int(f)), DECISIONS[0]) for f in rows]
     if evaluation:
         q["True label"] = META["Label"].to_numpy()[rows]
     st.dataframe(q, hide_index=True, width="stretch", height=420)
@@ -182,6 +220,12 @@ with tab_queue:
         st.write("**Attack types in the queue:** " + (", ".join(f"{k} {v:,}" for k, v in counts.items()) or "none"))
     tiers = pd.Series([f"P{t}" for t in tier]).value_counts().reindex(["P1", "P2", "P3"], fill_value=0)
     st.caption(f"Whole day, before capacity: P1 {tiers['P1']:,}, P2 {tiers['P2']:,}, P3 {tiers['P3']:,} alerts.")
+    made = {k: v for k, v in st.session_state.decisions.items() if v != DECISIONS[0]}
+    st.caption(f"Human in the loop: the AI ranks and explains, an analyst decides. Decisions recorded this session: {len(made)}. "
+               "Record them in the Alert details tab.")
+    if made:
+        log = pd.DataFrame([{"day": d, "flow_row": f, "decision": v} for (d, f), v in made.items()])
+        st.download_button("Download decision log (CSV)", log.to_csv(index=False), "analyst_decisions.csv", "text/csv")
 
 with tab_detail:
     r = st.number_input("Queue rank to inspect", min_value=1, max_value=len(rows), value=1, step=1)
@@ -194,10 +238,15 @@ with tab_detail:
               f"{'above' if ae[k] >= thr else 'below'} alarm {thr:.3f}", delta_color="off")
     st.caption("The two scores use different scales and are never compared with each other: "
                "each is only checked against its own alarm level.")
+    st.markdown(f"**Why flagged:** {why_flagged(day, np.array([flow]), np.array([tier[k]]))[0]}.")
+    key = (day, int(flow))
+    st.radio("Analyst decision (the AI never acts on its own)", DECISIONS, horizontal=True,
+             index=DECISIONS.index(st.session_state.decisions.get(key, DECISIONS[0])),
+             key=f"dec_{day}_{int(flow)}", on_change=save_decision, args=(key,))
     if evaluation:
         st.info(f"True label: **{META['Label'].to_numpy()[flow]}**")
 
-    shap = XGB_MODELS[day].get_booster().predict(xgb.DMatrix(X[[flow]]), pred_contribs=True)[0, :-1]
+    shap = xgb_contribs(day, np.array([flow]))[0]
     err = ae_feature_errors(np.array([flow]))[0]
     left, right = st.columns(2)
     for col, title, values, note in [
@@ -230,6 +279,12 @@ benign-only threshold → priority tiers → daily queue capped at analyst capac
 its 0.5 threshold. The autoencoder caught 78.4% of Wednesday's new DoS attacks at a 1.2% false positive rate,
 but Friday's normal traffic drifted (6.7% false positive rate). Ranking against capacity worked better than fixed
 thresholds, and no single ranking was best on every day.
+
+**Human in the loop.** The prototype never blocks or closes anything. It ranks and explains; an analyst decides
+and records the decision, which is the only option the results support (the top Friday alert, flagged by both
+models, was benign, and 6.7% of Friday's normal traffic crossed the autoencoder's alarm line). In SOC tools such as
+Microsoft Sentinel, analysts likewise set an incident's status and classify it on closing; recorded decisions could
+later become new training labels.
 
 **Limitations.** 2017 lab data; flow-by-flow view misses scans and brute force that are only visible across many
 flows; thresholds drift between days; no adversarial testing; not production-ready.
