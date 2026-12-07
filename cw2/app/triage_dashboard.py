@@ -319,8 +319,8 @@ with tab_queue:
     q["Analyst decision"] = [c["decision"] for c in cs]
     q["ATT&CK (analyst)"] = [c["technique"] for c in cs]
     q["Analyst comment"] = [c["comment"] for c in cs]
-    if evaluation:
-        q["True label"] = META["Label"].to_numpy()[rows]
+    if evaluation:   # placed next to Status so it is visible without scrolling
+        q.insert(q.columns.get_loc("Status") + 1, "True label", META["Label"].to_numpy()[rows])
     f1, f2, f3 = st.columns(3)
     sel_tier = f1.multiselect("Filter by tier", ["P1", "P2", "P3", "P4"], placeholder="All tiers")
     sel_sev = f2.multiselect("Filter by severity", ["Critical", "High", "Medium", "Low"], placeholder="All severities")
